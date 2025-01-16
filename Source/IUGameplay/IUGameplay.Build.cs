@@ -4,23 +4,15 @@ public class IUGameplay : ModuleRules
 {
     public IUGameplay(ReadOnlyTargetRules Target) : base(Target)
     {
-        PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
-
-        PublicDependencyModuleNames.AddRange(
-            new string[]
-            {
-                "Core",
-            }
-        );
-
-        PrivateDependencyModuleNames.AddRange(
-            new string[]
-            {
-                "CoreUObject",
-                "Engine",
-                "Slate",
-                "SlateCore"
-            }
-        );
+        PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+        PublicDependencyModuleNames.AddRange(new[]
+        {
+            "Core", // core
+        });
+        PrivateDependencyModuleNames.AddRange(new[]
+        {
+            "CoreUObject", "Engine", // core
+            "EnhancedInput", // input
+        });
     }
 }
