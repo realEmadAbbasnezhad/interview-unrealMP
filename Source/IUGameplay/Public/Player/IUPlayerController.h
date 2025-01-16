@@ -3,6 +3,9 @@
 
 #include "IUPlayerController.generated.h"
 
+class UInputMappingContext;
+class UCameraComponent;
+class USpringArmComponent;
 struct FInputActionValue;
 class UInputAction;
 
@@ -13,6 +16,9 @@ class AIUPlayerController : public APlayerController
 	GENERATED_BODY()
 
 public:
+	AIUPlayerController();
+	
+	//=== PROPERTIES ===
 	UPROPERTY(EditDefaultsOnly, DisplayName="Move Action", Category="Input|Actions")
 	TSoftObjectPtr<UInputAction> MoveAction = nullptr;
 
@@ -21,6 +27,9 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, DisplayName="Jump Action", Category="Input|Actions")
 	TSoftObjectPtr<UInputAction> JumpAction = nullptr;
+
+	UPROPERTY(EditDefaultsOnly, DisplayName="Player Mapping Context", Category="Input")
+	TSoftObjectPtr<UInputMappingContext> PlayerMappingContext = nullptr;
 
 	virtual void SetupInputComponent() override;
 

@@ -1,21 +1,30 @@
 ﻿#include "Player/IUPlayerController.h"
 
 #include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "EnhancedInputSubsystemInterface.h"
 #include "InputAction.h"
 #include "GameFramework/Character.h"
+#include "InputMappingContext.h"
+
+AIUPlayerController::AIUPlayerController()
+{
+}
 
 void AIUPlayerController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
-	
+
+	ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer())->AddMappingContext(
+		PlayerMappingContext.LoadSynchronous(), 0);
 	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(InputComponent);
 
 	EnhancedInputComponent->BindAction(MoveAction.LoadSynchronous(), ETriggerEvent::Triggered,
-		this, &AIUPlayerController::MoveInputHandel);
+	                                   this, &AIUPlayerController::MoveInputHandel);
 	EnhancedInputComponent->BindAction(LookAction.LoadSynchronous(), ETriggerEvent::Triggered,
-		this, &AIUPlayerController::LookInputHandel);
+	                                   this, &AIUPlayerController::LookInputHandel);
 	EnhancedInputComponent->BindAction(JumpAction.LoadSynchronous(), ETriggerEvent::Triggered,
-		this, &AIUPlayerController::JumpInputHandel);
+	                                   this, &AIUPlayerController::JumpInputHandel);
 }
 
 // ReSharper disable CppMemberFunctionMayBeConst
@@ -43,4 +52,5 @@ void AIUPlayerController::JumpInputHandel(const FInputActionValue&)
 
 	PlayerCharacter->Jump();
 }
+
 // ReSharper restore CppMemberFunctionMayBeConst
