@@ -16,10 +16,8 @@ public class IUGamePlay : ModuleRules
         PrivateDependencyModuleNames.AddRange(
             new string[]
             {
-                "CoreUObject",
-                "Engine",
-                "Slate",
-                "SlateCore"
+                "CoreUObject", "Engine",
+                    "EnhancedInput",
             }
         );
     }
