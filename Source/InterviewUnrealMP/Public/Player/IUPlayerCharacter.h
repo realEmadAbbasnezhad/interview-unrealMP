@@ -1,7 +1,9 @@
 ﻿#pragma once
 #include "CoreMinimal.h"
+#include "Components/TimelineComponent.h"
 #include "GameFramework/Character.h"
 
+class UTimelineComponent;
 class UCameraComponent;
 class USpringArmComponent;
 class USkeletalMeshComponent;
@@ -16,6 +18,7 @@ class INTERVIEWUNREALMP_API AIUPlayerCharacter : public ACharacter
 public:
 	AIUPlayerCharacter();
 	virtual void Tick(float DeltaTime) override;
+	virtual void BeginPlay() override;
 
 	//=== VARIABLES ===
 	UPROPERTY(Replicated, BlueprintReadOnly)
@@ -33,4 +36,14 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<USkeletalMeshComponent> WeaponMesh;
+
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<UTimelineComponent> AimTimeline;
+	
+	UPROPERTY(EditAnywhere, Category="Input", DisplayName="Aim Timeline Curve")
+	UCurveFloat* AimTimelineCurve;
+	
+	UFUNCTION()
+	void UpdateAimTimeline(float Output);
+	FOnTimelineFloat UpdateAimFunction;
 };

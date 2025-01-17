@@ -16,7 +16,8 @@ class INTERVIEWUNREALMP_API AIUPlayerController : public APlayerController
 
 public:
 	AIUPlayerController();
-	
+	virtual void SetupInputComponent() override;
+
 	//=== PROPERTIES ===
 	UPROPERTY(EditDefaultsOnly, DisplayName="Move Action", Category="Input|Actions")
 	TSoftObjectPtr<UInputAction> MoveAction = nullptr;
@@ -27,12 +28,15 @@ public:
 	UPROPERTY(EditDefaultsOnly, DisplayName="Jump Action", Category="Input|Actions")
 	TSoftObjectPtr<UInputAction> JumpAction = nullptr;
 
+	UPROPERTY(EditDefaultsOnly, DisplayName="Aim Action", Category="Input|Actions")
+	TSoftObjectPtr<UInputAction> AimAction = nullptr;
+
 	UPROPERTY(EditDefaultsOnly, DisplayName="Player Mapping Context", Category="Input")
 	TSoftObjectPtr<UInputMappingContext> PlayerMappingContext = nullptr;
-
-	virtual void SetupInputComponent() override;
-
+	
 	void MoveInputHandel(const FInputActionValue& RawInput);
 	void LookInputHandel(const FInputActionValue& RawInput);
 	void JumpInputHandel(const FInputActionValue& RawInput);
+	void AimReleaseInputHandel(const FInputActionValue& RawInput);
+	void AimPressInputHandel(const FInputActionValue& RawInput);
 };

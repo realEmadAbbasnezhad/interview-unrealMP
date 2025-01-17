@@ -2,6 +2,7 @@
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/TimelineComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Net/UnrealNetwork.h"
@@ -9,6 +10,7 @@
 AIUPlayerCharacter::AIUPlayerCharacter()
 {
 	// setting default properties
+	PrimaryActorTick.bCanEverTick = true;
 	GetCapsuleComponent()->InitCapsuleSize(42.f, 96.0f);
 	bUseControllerRotationPitch = false;
 	bUseControllerRotationYaw = true;
@@ -34,6 +36,12 @@ AIUPlayerCharacter::AIUPlayerCharacter()
 
 	WeaponMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("WeaponMesh"));
 	WeaponMesh->SetupAttachment(GetMesh(), TEXT("gun_socket"));
+
+	AimTimeline = CreateDefaultSubobject<UTimelineComponent>(TEXT("AimTimeline"));
+	AimTimeline->RegisterComponent();
+	AimTimelineCurve = NewObject<UCurveFloat>();
+	AimTimelineCurve->FloatCurve.AddKey(0, 0);
+	AimTimelineCurve->FloatCurve.AddKey(.1f, 150);
 }
 
 void AIUPlayerCharacter::ServerSetAimRotation_Implementation(FRotator NewAimRotation)
@@ -53,21 +61,26 @@ void AIUPlayerCharacter::Tick(const float DeltaTime)
 	Super::Tick(DeltaTime);
 
 	if (IsLocallyControlled())
-        {
-            FRotator NewAimRotation = GetControlRotation();
-            if (GetLocalRole() < ROLE_Authority)
-            {
-                UE_LOG(LogTemp, Log, TEXT("Client: Sending AimRotation to server: %s"), *NewAimRotation.ToString());
-                ServerSetAimRotation(NewAimRotation);
-            }
-            else
-            {
-                UE_LOG(LogTemp, Log, TEXT("Server: Setting AimRotation: %s"), *NewAimRotation.ToString());
-                AimRotation = NewAimRotation;
-            }
-        }
-        else
-        {
-            UE_LOG(LogTemp, Log, TEXT("Not locally controlled. Current AimRotation: %s"), *AimRotation.ToString());
-        }
+	{
+		if (GetLocalRole() < ROLE_Authority) ServerSetAimRotation(GetControlRotation());
+		else AimRotation = GetControlRotation();
+	}
 }
+
+void AIUPlayerCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+
+	UpdateAimFunction.BindDynamic(this, &AIUPlayerCharacter::UpdateAimTimeline);
+	AimTimeline->AddInterpFloat(AimTimelineCurve, UpdateAimFunction);
+}
+
+// ReSharper disable CppMemberFunctionMayBeConst
+
+void AIUPlayerCharacter::UpdateAimTimeline(const float Output)
+{
+	CameraBoom->SocketOffset = FVector(Output, 75, 75);
+	UE_LOG(LogTemp, Warning, TEXT("is now: %s"), *CameraBoom->SocketOffset.ToString());
+}
+
+// ReSharper restore CppMemberFunctionMayBeConst
