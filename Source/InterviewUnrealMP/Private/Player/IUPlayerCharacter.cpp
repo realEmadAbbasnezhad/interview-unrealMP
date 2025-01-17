@@ -80,7 +80,7 @@ float AIUPlayerCharacter::TakeDamage(float DamageAmount, struct FDamageEvent con
 	// Call the base class implementation
 	float ActualDamage = Super::TakeDamage(DamageAmount, DamageEvent, EventInstigator, DamageCauser);
 
-	ServerDamage();
+	ServerDamage(ActualDamage);
 
 	return ActualDamage;
 }
@@ -92,14 +92,29 @@ void AIUPlayerCharacter::UpdateAimTimeline(const float Output)
 	CameraBoom->SocketOffset = FVector(Output, 75, 75);
 }
 
-void AIUPlayerCharacter::MulticastDamage_Implementation()
+void AIUPlayerCharacter::MulticastDamage_Implementation(bool isDead)
 {
-	OnDamage();
+	OnDamage(isDead);
+
+	if (isDead){
+		GetMesh()->SetSimulatePhysics(true);
+		GetMesh()->SetPhysicsBlendWeight(1);
+		GetMesh()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+
+		GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		DisableInput(Cast<APlayerController>(GetController()));
+	}
 }
 
-void AIUPlayerCharacter::ServerDamage_Implementation()
+void AIUPlayerCharacter::ServerDamage_Implementation(float DamageAmount)
 {
-	MulticastDamage();
+	if (Health <= 0.0f)
+	{
+		// his been dead
+		return;
+	}
+	Health -= DamageAmount;
+	MulticastDamage(Health <= 0.0f);
 }
 
 // ReSharper restore CppMemberFunctionMayBeConst

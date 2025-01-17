@@ -37,7 +37,7 @@ void AIUPlayerController::SetupInputComponent()
 	EnhancedInputComponent->BindAction(AimAction.LoadSynchronous(), ETriggerEvent::Completed,
 	                                   this, &AIUPlayerController::AimReleaseInputHandel);
 
-	EnhancedInputComponent->BindAction(FireAction.LoadSynchronous(), ETriggerEvent::Triggered,
+	EnhancedInputComponent->BindAction(FireAction.LoadSynchronous(), ETriggerEvent::Started,
 	                                   this, &AIUPlayerController::FireInputHandel);
 }
 
@@ -87,11 +87,11 @@ void AIUPlayerController::FireInputHandel(const FInputActionValue& RawInput)
 {
 	AIUPlayerCharacter* PlayerCharacter = Cast<AIUPlayerCharacter>(GetPawn());
 
-	PlayerCharacter->AddControllerYawInput(FMath::RandRange(-2.0f, 2.0f));
-	PlayerCharacter->AddControllerPitchInput(FMath::RandRange(-2.0f, 1.0f));
-
 	PlayerCharacter->ServerFire(PlayerCharacter->FollowCamera->GetComponentLocation(),
 	           PlayerCharacter->FollowCamera->GetForwardVector());
+
+	PlayerCharacter->AddControllerYawInput(FMath::RandRange(-2.0f, 2.0f));
+	PlayerCharacter->AddControllerPitchInput(FMath::RandRange(-2.0f, 1.0f));
 }
 
 // ReSharper restore CppMemberFunctionMayBeConst

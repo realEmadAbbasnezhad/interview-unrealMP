@@ -30,6 +30,9 @@ public:
 	void ServerSetAimRotation(FRotator NewAimRotation);
 	void ServerSetAimRotation_Implementation(FRotator NewAimRotation);
 
+	UPROPERTY(Replicated, BlueprintReadOnly)
+	float Health = 100.0f;
+
 	//=== COMPONENTS ===
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USpringArmComponent> CameraBoom;
@@ -62,10 +65,10 @@ public:
 
 
 	UFUNCTION(BlueprintImplementableEvent)
-	void OnDamage();
+	void OnDamage(bool isDead);
 	
 	UFUNCTION(Server, Reliable)
-	void ServerDamage();
+	void ServerDamage(float DamageAmount);
 	UFUNCTION(NetMulticast, Reliable)
-	void MulticastDamage();
+	void MulticastDamage(bool bIsDead);
 };
