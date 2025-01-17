@@ -19,6 +19,9 @@ public:
 	AIUPlayerCharacter();
 	virtual void Tick(float DeltaTime) override;
 	virtual void BeginPlay() override;
+	virtual float TakeDamage(float DamageAmount,
+		struct FDamageEvent const& DamageEvent, class AController* EventInstigator,
+		AActor* DamageCauser) override;
 
 	//=== VARIABLES ===
 	UPROPERTY(Replicated, BlueprintReadOnly)
@@ -50,10 +53,19 @@ public:
 	UFUNCTION(Server, Reliable)
 	void ServerFire(const FVector StartLocation, const FVector ForwardVector);
 	
-	UFUNCTION(BlueprintImplementableEvent, Category="Bullet")
+	UFUNCTION(BlueprintImplementableEvent)
 	void OnFire(const FVector& ImpactLocation, const FVector& ImpactNormal,
 		EPhysicalSurface PhysMaterial, bool bIsHit);
 	UFUNCTION(NetMulticast, Reliable)
 	void MulticastFire(const FVector ImpactLocation, const FVector ImpactNormal,
 		EPhysicalSurface PhysMaterial, bool bIsHit);
+
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void OnDamage();
+	
+	UFUNCTION(Server, Reliable)
+	void ServerDamage();
+	UFUNCTION(NetMulticast, Reliable)
+	void MulticastDamage();
 };

@@ -5,6 +5,7 @@
 #include "Components/TimelineComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
 #include "PhysicalMaterials/PhysicalMaterial.h"
 
@@ -73,11 +74,32 @@ void AIUPlayerCharacter::BeginPlay()
 	AimTimeline->AddInterpFloat(AimTimelineCurve, UpdateAimFunction);
 }
 
+float AIUPlayerCharacter::TakeDamage(float DamageAmount, struct FDamageEvent const& DamageEvent,
+                                     class AController* EventInstigator, AActor* DamageCauser)
+{
+	// Call the base class implementation
+	float ActualDamage = Super::TakeDamage(DamageAmount, DamageEvent, EventInstigator, DamageCauser);
+
+	ServerDamage();
+
+	return ActualDamage;
+}
+
 // ReSharper disable CppMemberFunctionMayBeConst
 
 void AIUPlayerCharacter::UpdateAimTimeline(const float Output)
 {
 	CameraBoom->SocketOffset = FVector(Output, 75, 75);
+}
+
+void AIUPlayerCharacter::MulticastDamage_Implementation()
+{
+	OnDamage();
+}
+
+void AIUPlayerCharacter::ServerDamage_Implementation()
+{
+	MulticastDamage();
 }
 
 // ReSharper restore CppMemberFunctionMayBeConst
@@ -106,6 +128,11 @@ void AIUPlayerCharacter::ServerFire_Implementation(const FVector StartLocation, 
 	);
 	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red,
 	              false, 1.0f, 0, 1.0f);
+
+	if (bHit)
+		if (AIUPlayerCharacter* TargetCharacter = Cast<AIUPlayerCharacter>(HitResult.GetActor()); TargetCharacter)
+			UGameplayStatics::ApplyDamage(TargetCharacter, 10.0f, GetController(),
+			                              this, UDamageType::StaticClass());
 
 	UPhysicalMaterial* s = HitResult.PhysMaterial.Get();
 	MulticastFire(HitResult.Location, HitResult.Normal,
