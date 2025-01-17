@@ -146,8 +146,11 @@ void AIUPlayerCharacter::ServerFire_Implementation(const FVector StartLocation, 
 
 	if (bHit)
 		if (AIUPlayerCharacter* TargetCharacter = Cast<AIUPlayerCharacter>(HitResult.GetActor()); TargetCharacter)
-			UGameplayStatics::ApplyDamage(TargetCharacter, 10.0f, GetController(),
+		{
+			const float DamageAmount = HitResult.PhysMaterial.Get()->SurfaceType == SurfaceType4 ? 100 : 20;
+			UGameplayStatics::ApplyDamage(TargetCharacter, DamageAmount, GetController(),
 			                              this, UDamageType::StaticClass());
+		}
 
 	UPhysicalMaterial* s = HitResult.PhysMaterial.Get();
 	MulticastFire(HitResult.Location, HitResult.Normal,
