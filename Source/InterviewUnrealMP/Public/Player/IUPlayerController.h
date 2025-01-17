@@ -8,8 +8,9 @@ struct FInputActionValue;
 class UInputAction;
 #include "IUPlayerController.generated.h"
 
-UCLASS(Blueprintable, DisplayName="Player Controller", Category="IU|Gameplay")
-class IUGAMEPLAY_API AIUPlayerController : public APlayerController
+UCLASS(Blueprintable, Abstract,
+	DisplayName="Player Controller", Category="IU|Gameplay")
+class INTERVIEWUNREALMP_API AIUPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 

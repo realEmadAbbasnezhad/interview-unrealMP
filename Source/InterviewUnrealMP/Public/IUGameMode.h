@@ -6,7 +6,7 @@
 
 UCLASS(Blueprintable, Abstract,
 	DisplayName="Game Mode", Category="IU|Gameplay")
-class AIUGameMode : public AGameMode
+class INTERVIEWUNREALMP_API AIUGameMode : public AGameMode
 {
 	GENERATED_BODY()
 };

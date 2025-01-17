@@ -7,7 +7,8 @@ class USpringArmComponent;
 class USkeletalMeshComponent;
 #include "IUPlayerCharacter.generated.h"
 
-UCLASS(Blueprintable, DisplayName="Player Character", Category="IU|Gameplay")
+UCLASS(Blueprintable, Abstract,
+	DisplayName="Player Character", Category="IU|Gameplay")
 class INTERVIEWUNREALMP_API AIUPlayerCharacter : public ACharacter
 {
 	GENERATED_BODY()

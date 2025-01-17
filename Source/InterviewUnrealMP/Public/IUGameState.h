@@ -6,7 +6,7 @@
 
 UCLASS(Blueprintable, Abstract,
 	DisplayName="Game State", Category="IU|Gameplay")
-class AIUGameState : public AGameState
+class INTERVIEWUNREALMP_API AIUGameState : public AGameState
 {
 	GENERATED_BODY()
 };
