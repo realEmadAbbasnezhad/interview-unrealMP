@@ -34,7 +34,7 @@ public:
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UCameraComponent> FollowCamera;
 
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	TObjectPtr<USkeletalMeshComponent> WeaponMesh;
 
 	UPROPERTY(VisibleAnywhere)
@@ -46,4 +46,13 @@ public:
 	UFUNCTION()
 	void UpdateAimTimeline(float Output);
 	FOnTimelineFloat UpdateAimFunction;
+
+	UFUNCTION(Server, Reliable)
+	void ServerFire(const FVector StartLocation, const FVector ForwardVector);
+	
+	UFUNCTION(BlueprintImplementableEvent, Category="Bullet")
+	void OnFire(const FVector& ImpactLocation, const FVector& ImpactNormal,
+		UPhysicalMaterial* PhysMaterial, bool bIsHit);
+	UFUNCTION(NetMulticast, Reliable)
+	void MulticastFire(const FVector ImpactLocation, const FVector ImpactNormal, bool bIsHit);
 };

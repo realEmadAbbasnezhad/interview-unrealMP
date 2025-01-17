@@ -12,6 +12,7 @@
 
 AIUPlayerController::AIUPlayerController()
 {
+	bReplicates = true;
 }
 
 void AIUPlayerController::SetupInputComponent()
@@ -72,7 +73,6 @@ void AIUPlayerController::AimReleaseInputHandel(const FInputActionValue& RawInpu
 
 	PlayerCharacter->GetCharacterMovement()->MaxWalkSpeed = 500;
 	PlayerCharacter->AimTimeline->ReverseFromEnd();
-	UE_LOG(LogTemp, Warning, TEXT("ReverseFromEnd()"))
 }
 
 void AIUPlayerController::AimPressInputHandel(const FInputActionValue& RawInput)
@@ -81,40 +81,17 @@ void AIUPlayerController::AimPressInputHandel(const FInputActionValue& RawInput)
 
 	PlayerCharacter->GetCharacterMovement()->MaxWalkSpeed = 200;
 	PlayerCharacter->AimTimeline->PlayFromStart();
-	UE_LOG(LogTemp, Warning, TEXT("PlayFromStart()"))
 }
 
 void AIUPlayerController::FireInputHandel(const FInputActionValue& RawInput)
 {
-	const AIUPlayerCharacter* PlayerCharacter = Cast<AIUPlayerCharacter>(GetPawn());
+	AIUPlayerCharacter* PlayerCharacter = Cast<AIUPlayerCharacter>(GetPawn());
 
-	ServerFire(PlayerCharacter->FollowCamera->GetComponentLocation(),
+	PlayerCharacter->AddControllerYawInput(FMath::RandRange(-2.0f, 2.0f));
+	PlayerCharacter->AddControllerPitchInput(FMath::RandRange(-2.0f, 1.0f));
+
+	PlayerCharacter->ServerFire(PlayerCharacter->FollowCamera->GetComponentLocation(),
 	           PlayerCharacter->FollowCamera->GetForwardVector());
-}
-
-void AIUPlayerController::ServerFire_Implementation(const FVector StartLocation, const FVector ForwardVector)
-{
-	FVector EndLocation = StartLocation + (ForwardVector * 10000.0f);
-
-	FHitResult HitResult;
-	FCollisionQueryParams CollisionParams;
-	CollisionParams.AddIgnoredActor(GetPawn());
-
-	bool bHit = GetWorld()->LineTraceSingleByChannel(
-		HitResult,
-		StartLocation,
-		EndLocation,
-		ECC_GameTraceChannel1,
-		CollisionParams
-	);
-	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red,
-	              false, 1.0f, 0, 1.0f);
-
-	if (bHit)
-	{
-		DrawDebugPoint(GetWorld(), HitResult.Location, 10.0f, FColor::Red,
-			false, 1.0f);
-	}
 }
 
 // ReSharper restore CppMemberFunctionMayBeConst

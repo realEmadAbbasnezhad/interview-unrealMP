@@ -36,14 +36,11 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, DisplayName="Player Mapping Context", Category="Input")
 	TSoftObjectPtr<UInputMappingContext> PlayerMappingContext = nullptr;
-	
+
 	void MoveInputHandel(const FInputActionValue& RawInput);
 	void LookInputHandel(const FInputActionValue& RawInput);
 	void JumpInputHandel(const FInputActionValue& RawInput);
 	void AimReleaseInputHandel(const FInputActionValue& RawInput);
 	void AimPressInputHandel(const FInputActionValue& RawInput);
 	void FireInputHandel(const FInputActionValue& RawInput);
-
-	UFUNCTION(Server, Reliable)
-	void ServerFire(const FVector StartLocation, const FVector ForwardVector);
 };

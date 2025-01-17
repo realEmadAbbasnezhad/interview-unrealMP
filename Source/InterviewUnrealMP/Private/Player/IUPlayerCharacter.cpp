@@ -6,6 +6,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Net/UnrealNetwork.h"
+#include "Player/IUPlayerController.h"
 
 AIUPlayerCharacter::AIUPlayerCharacter()
 {
@@ -39,9 +40,6 @@ AIUPlayerCharacter::AIUPlayerCharacter()
 
 	AimTimeline = CreateDefaultSubobject<UTimelineComponent>(TEXT("AimTimeline"));
 	AimTimeline->RegisterComponent();
-	AimTimelineCurve = NewObject<UCurveFloat>();
-	AimTimelineCurve->FloatCurve.AddKey(0, 0);
-	AimTimelineCurve->FloatCurve.AddKey(.1f, 150);
 }
 
 void AIUPlayerCharacter::ServerSetAimRotation_Implementation(FRotator NewAimRotation)
@@ -80,7 +78,33 @@ void AIUPlayerCharacter::BeginPlay()
 void AIUPlayerCharacter::UpdateAimTimeline(const float Output)
 {
 	CameraBoom->SocketOffset = FVector(Output, 75, 75);
-	UE_LOG(LogTemp, Warning, TEXT("is now: %s"), *CameraBoom->SocketOffset.ToString());
 }
 
 // ReSharper restore CppMemberFunctionMayBeConst
+
+void AIUPlayerCharacter::MulticastFire_Implementation(
+	const FVector ImpactLocation, const FVector ImpactNormal, const bool bIsHit)
+{
+	OnFire(ImpactLocation, ImpactNormal, nullptr, bIsHit);
+}
+
+void AIUPlayerCharacter::ServerFire_Implementation(const FVector StartLocation, const FVector ForwardVector)
+{
+	FVector EndLocation = StartLocation + (ForwardVector * 10000.0f);
+
+	FHitResult HitResult;
+	FCollisionQueryParams CollisionParams;
+	CollisionParams.AddIgnoredActor(this);
+
+	bool bHit = GetWorld()->LineTraceSingleByChannel(
+		HitResult,
+		StartLocation,
+		EndLocation,
+		ECC_GameTraceChannel1,
+		CollisionParams
+	);
+	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red,
+				  false, 1.0f, 0, 1.0f);
+
+	MulticastFire(HitResult.Location, HitResult.Normal, bHit);
+}
