@@ -1,16 +1,14 @@
 ﻿#pragma once
 #include "CoreMinimal.h"
 
-#include "IUPlayerController.generated.h"
-
 class UInputMappingContext;
 class UCameraComponent;
 class USpringArmComponent;
 struct FInputActionValue;
 class UInputAction;
+#include "IUPlayerController.generated.h"
 
-UCLASS(Blueprintable, Abstract,
-	DisplayName="Player Controller", Category="IU|Gameplay")
+UCLASS(Blueprintable, DisplayName="Player Controller", Category="IU|Gameplay")
 class IUGAMEPLAY_API AIUPlayerController : public APlayerController
 {
 	GENERATED_BODY()

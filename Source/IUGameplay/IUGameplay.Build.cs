@@ -7,11 +7,7 @@ public class IUGameplay : ModuleRules
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PublicDependencyModuleNames.AddRange(new[]
         {
-            "Core", // core
-        });
-        PrivateDependencyModuleNames.AddRange(new[]
-        {
-            "CoreUObject", "Engine", // core
+            "Core", "CoreUObject", "Engine", // core
             "EnhancedInput", // input
         });
     }
