@@ -8,6 +8,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
 #include "PhysicalMaterials/PhysicalMaterial.h"
+#include "Player/IUPlayerController.h"
 
 AIUPlayerCharacter::AIUPlayerCharacter()
 {
@@ -53,6 +54,7 @@ void AIUPlayerCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 
 	DOREPLIFETIME(AIUPlayerCharacter, AimRotation);
+	DOREPLIFETIME(AIUPlayerCharacter, Health);
 }
 
 void AIUPlayerCharacter::Tick(const float DeltaTime)
@@ -96,13 +98,17 @@ void AIUPlayerCharacter::MulticastDamage_Implementation(bool isDead)
 {
 	OnDamage(isDead);
 
-	if (isDead){
+	if (isDead)
+	{
 		GetMesh()->SetSimulatePhysics(true);
 		GetMesh()->SetPhysicsBlendWeight(1);
 		GetMesh()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 
 		GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		DisableInput(Cast<APlayerController>(GetController()));
+
+		const auto PC = Cast<AIUPlayerController>(GetController());
+		if (!PC) return;
+		PC->DisableInput(PC);
 	}
 }
 
