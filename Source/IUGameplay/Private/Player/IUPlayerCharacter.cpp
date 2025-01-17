@@ -53,8 +53,21 @@ void AIUPlayerCharacter::Tick(const float DeltaTime)
 	Super::Tick(DeltaTime);
 
 	if (IsLocallyControlled())
-	{
-		if (GetLocalRole() < ROLE_Authority) ServerSetAimRotation(GetControlRotation());
-		else AimRotation = GetControlRotation();
-	}
+        {
+            FRotator NewAimRotation = GetControlRotation();
+            if (GetLocalRole() < ROLE_Authority)
+            {
+                UE_LOG(LogTemp, Log, TEXT("Client: Sending AimRotation to server: %s"), *NewAimRotation.ToString());
+                ServerSetAimRotation(NewAimRotation);
+            }
+            else
+            {
+                UE_LOG(LogTemp, Log, TEXT("Server: Setting AimRotation: %s"), *NewAimRotation.ToString());
+                AimRotation = NewAimRotation;
+            }
+        }
+        else
+        {
+            UE_LOG(LogTemp, Log, TEXT("Not locally controlled. Current AimRotation: %s"), *AimRotation.ToString());
+        }
 }

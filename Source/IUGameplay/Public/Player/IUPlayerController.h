@@ -11,7 +11,7 @@ class UInputAction;
 
 UCLASS(Blueprintable, Abstract,
 	DisplayName="Player Controller", Category="IU|Gameplay")
-class AIUPlayerController : public APlayerController
+class IUGAMEPLAY_API AIUPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 

@@ -2,15 +2,14 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 
-#include "IUPlayerCharacter.generated.h"
-
 class UCameraComponent;
 class USpringArmComponent;
 class USkeletalMeshComponent;
+#include "IUPlayerCharacter.generated.h"
 
 UCLASS(Blueprintable, Abstract,
 	DisplayName="Player Character", Category="IU|Gameplay")
-class AIUPlayerCharacter : public ACharacter
+class IUGAMEPLAY_API AIUPlayerCharacter : public ACharacter
 {
 	GENERATED_BODY()
 
