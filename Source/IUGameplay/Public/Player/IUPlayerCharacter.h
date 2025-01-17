@@ -6,6 +6,7 @@
 
 class UCameraComponent;
 class USpringArmComponent;
+class USkeletalMeshComponent;
 
 UCLASS(Blueprintable, Abstract,
 	DisplayName="Player Character", Category="IU|Gameplay")
@@ -22,5 +23,7 @@ public:
 
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UCameraComponent> FollowCamera;
-	
+
+	UPROPERTY(EditAnywhere)
+	TObjectPtr<USkeletalMeshComponent> WeaponMesh;
 };
