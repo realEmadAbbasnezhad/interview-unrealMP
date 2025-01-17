@@ -4,6 +4,7 @@
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Net/UnrealNetwork.h"
 
 AIUPlayerCharacter::AIUPlayerCharacter()
 {
@@ -33,4 +34,27 @@ AIUPlayerCharacter::AIUPlayerCharacter()
 
 	WeaponMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("WeaponMesh"));
 	WeaponMesh->SetupAttachment(GetMesh(), TEXT("gun_socket"));
+}
+
+void AIUPlayerCharacter::ServerSetAimRotation_Implementation(FRotator NewAimRotation)
+{
+	AimRotation = NewAimRotation;
+}
+
+void AIUPlayerCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	DOREPLIFETIME(AIUPlayerCharacter, AimRotation);
+}
+
+void AIUPlayerCharacter::Tick(const float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+	if (IsLocallyControlled())
+	{
+		if (GetLocalRole() < ROLE_Authority) ServerSetAimRotation(GetControlRotation());
+		else AimRotation = GetControlRotation();
+	}
 }

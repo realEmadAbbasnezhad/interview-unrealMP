@@ -16,6 +16,14 @@ class AIUPlayerCharacter : public ACharacter
 
 public:
 	AIUPlayerCharacter();
+	virtual void Tick(float DeltaTime) override;
+
+	//=== VARIABLES ===
+	UPROPERTY(Replicated, BlueprintReadOnly)
+	FRotator AimRotation = FRotator::ZeroRotator;
+	UFUNCTION(Server, Reliable)
+	void ServerSetAimRotation(FRotator NewAimRotation);
+	void ServerSetAimRotation_Implementation(FRotator NewAimRotation);
 
 	//=== COMPONENTS ===
 	UPROPERTY(VisibleAnywhere)
