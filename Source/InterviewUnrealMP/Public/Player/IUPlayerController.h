@@ -31,6 +31,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, DisplayName="Aim Action", Category="Input|Actions")
 	TSoftObjectPtr<UInputAction> AimAction = nullptr;
 
+	UPROPERTY(EditDefaultsOnly, DisplayName="Fire Action", Category="Input|Actions")
+	TSoftObjectPtr<UInputAction> FireAction = nullptr;
+
 	UPROPERTY(EditDefaultsOnly, DisplayName="Player Mapping Context", Category="Input")
 	TSoftObjectPtr<UInputMappingContext> PlayerMappingContext = nullptr;
 	
@@ -39,4 +42,8 @@ public:
 	void JumpInputHandel(const FInputActionValue& RawInput);
 	void AimReleaseInputHandel(const FInputActionValue& RawInput);
 	void AimPressInputHandel(const FInputActionValue& RawInput);
+	void FireInputHandel(const FInputActionValue& RawInput);
+
+	UFUNCTION(Server, Reliable)
+	void ServerFire(const FVector StartLocation, const FVector ForwardVector);
 };
