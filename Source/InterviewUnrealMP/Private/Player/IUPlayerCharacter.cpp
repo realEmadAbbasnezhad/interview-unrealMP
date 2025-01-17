@@ -6,7 +6,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Net/UnrealNetwork.h"
-#include "Player/IUPlayerController.h"
+#include "PhysicalMaterials/PhysicalMaterial.h"
 
 AIUPlayerCharacter::AIUPlayerCharacter()
 {
@@ -83,9 +83,9 @@ void AIUPlayerCharacter::UpdateAimTimeline(const float Output)
 // ReSharper restore CppMemberFunctionMayBeConst
 
 void AIUPlayerCharacter::MulticastFire_Implementation(
-	const FVector ImpactLocation, const FVector ImpactNormal, const bool bIsHit)
+	const FVector ImpactLocation, const FVector ImpactNormal, EPhysicalSurface PhysMaterial, const bool bIsHit)
 {
-	OnFire(ImpactLocation, ImpactNormal, nullptr, bIsHit);
+	OnFire(ImpactLocation, ImpactNormal, PhysMaterial, bIsHit);
 }
 
 void AIUPlayerCharacter::ServerFire_Implementation(const FVector StartLocation, const FVector ForwardVector)
@@ -95,6 +95,7 @@ void AIUPlayerCharacter::ServerFire_Implementation(const FVector StartLocation, 
 	FHitResult HitResult;
 	FCollisionQueryParams CollisionParams;
 	CollisionParams.AddIgnoredActor(this);
+	CollisionParams.bReturnPhysicalMaterial = true;
 
 	bool bHit = GetWorld()->LineTraceSingleByChannel(
 		HitResult,
@@ -104,7 +105,10 @@ void AIUPlayerCharacter::ServerFire_Implementation(const FVector StartLocation, 
 		CollisionParams
 	);
 	DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red,
-				  false, 1.0f, 0, 1.0f);
+	              false, 1.0f, 0, 1.0f);
 
-	MulticastFire(HitResult.Location, HitResult.Normal, bHit);
+	UPhysicalMaterial* s = HitResult.PhysMaterial.Get();
+	MulticastFire(HitResult.Location, HitResult.Normal,
+	              s ? s->SurfaceType : SurfaceType_Default,
+	              bHit);
 }

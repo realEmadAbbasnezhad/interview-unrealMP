@@ -52,7 +52,8 @@ public:
 	
 	UFUNCTION(BlueprintImplementableEvent, Category="Bullet")
 	void OnFire(const FVector& ImpactLocation, const FVector& ImpactNormal,
-		UPhysicalMaterial* PhysMaterial, bool bIsHit);
+		EPhysicalSurface PhysMaterial, bool bIsHit);
 	UFUNCTION(NetMulticast, Reliable)
-	void MulticastFire(const FVector ImpactLocation, const FVector ImpactNormal, bool bIsHit);
+	void MulticastFire(const FVector ImpactLocation, const FVector ImpactNormal,
+		EPhysicalSurface PhysMaterial, bool bIsHit);
 };
