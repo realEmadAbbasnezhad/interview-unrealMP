@@ -90,8 +90,8 @@ void AIUPlayerController::FireInputHandel(const FInputActionValue& RawInput)
 	PlayerCharacter->ServerFire(PlayerCharacter->FollowCamera->GetComponentLocation(),
 	           PlayerCharacter->FollowCamera->GetForwardVector());
 
-	PlayerCharacter->AddControllerYawInput(FMath::RandRange(-2.0f, 2.0f));
-	PlayerCharacter->AddControllerPitchInput(FMath::RandRange(-2.0f, 1.0f));
+	PlayerCharacter->AddControllerYawInput(FMath::RandRange(-1.0f, 1.0f));
+	PlayerCharacter->AddControllerPitchInput(FMath::RandRange(-1.0f, .5f));
 }
 
 // ReSharper restore CppMemberFunctionMayBeConst

@@ -3,6 +3,7 @@
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/TimelineComponent.h"
+#include "Fly/IUFlyCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -153,6 +154,12 @@ void AIUPlayerCharacter::ServerFire_Implementation(const FVector StartLocation, 
 	if (bHit)
 	{
 		if (AIUPlayerCharacter* TargetCharacter = Cast<AIUPlayerCharacter>(HitResult.GetActor()); TargetCharacter)
+		{
+			const float DamageAmount = HitResult.PhysMaterial.Get()->SurfaceType == SurfaceType4 ? 100 : 20;
+			UGameplayStatics::ApplyDamage(TargetCharacter, DamageAmount, GetController(),
+										  this, UDamageType::StaticClass());
+		}
+		if (AIUFlyCharacter* TargetCharacter = Cast<AIUFlyCharacter>(HitResult.GetActor()); TargetCharacter)
 		{
 			const float DamageAmount = HitResult.PhysMaterial.Get()->SurfaceType == SurfaceType4 ? 100 : 20;
 			UGameplayStatics::ApplyDamage(TargetCharacter, DamageAmount, GetController(),
