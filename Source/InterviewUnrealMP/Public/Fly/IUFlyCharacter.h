@@ -2,6 +2,10 @@
 #include "CoreMinimal.h"
 
 #include "GameFramework/Pawn.h"
+class USphereComponent;
+class UFloatingPawnMovement;
+class USkeletalMeshComponent;
+
 #include "IUFlyCharacter.generated.h"
 
 UCLASS(Blueprintable, Abstract,
@@ -9,4 +13,17 @@ UCLASS(Blueprintable, Abstract,
 class INTERVIEWUNREALMP_API AIUFlyCharacter : public APawn
 {
 	GENERATED_BODY()
+
+public:
+	AIUFlyCharacter();
+
+	//=== components ===
+	UPROPERTY(EditAnywhere)
+	TObjectPtr<USphereComponent> SphereComponent;
+	
+	UPROPERTY(EditAnywhere)
+	TObjectPtr<USkeletalMeshComponent> MeshComponent;
+
+	UPROPERTY(EditAnywhere)
+	TObjectPtr<UFloatingPawnMovement> MovementComponent;
 };
