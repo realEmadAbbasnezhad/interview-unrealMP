@@ -10,7 +10,7 @@ public class InterviewUnrealMP : ModuleRules
 
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
-			"Core", "CoreUObject", "Engine", "InputCore", "HeadMountedDisplay", "EnhancedInput","PhysicsCore"
+			"Core", "CoreUObject", "Engine", "InputCore", "HeadMountedDisplay", "EnhancedInput","PhysicsCore", "AIModule"
 		});
 	}
 }
