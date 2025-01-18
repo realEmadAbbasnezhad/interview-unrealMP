@@ -11,15 +11,15 @@ UBTTask_Attack::UBTTask_Attack()
 
 EBTNodeResult::Type UBTTask_Attack::ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)
 {
-	if (const auto S =DetectPlayer(OwnerComp); S)
-	{
-		DrawDebugSphere(GetWorld(), S->GetActorLocation(), 50, 12,
-			FColor::Red, false, 1.0f);
+	//if (const auto S =DetectPlayer(OwnerComp); S)
+	//{
+	//	DrawDebugSphere(GetWorld(), S->GetActorLocation(), 50, 12,
+	//		FColor::Red, false, 1.0f);
+//
+	//	return EBTNodeResult::Succeeded;
+	//}
 
-		return EBTNodeResult::Succeeded;
-	}
-
-	return EBTNodeResult::Failed;
+	return EBTNodeResult::Succeeded;
 }
 
 AIUPlayerCharacter* UBTTask_Attack::DetectPlayer(UBehaviorTreeComponent& OwnerComp)
