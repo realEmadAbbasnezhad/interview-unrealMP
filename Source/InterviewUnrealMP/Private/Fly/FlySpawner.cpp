@@ -2,6 +2,7 @@
 #include "Fly/IUFlyCharacter.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
+#include "Fly/IUFlyController.h"
 #include "Net/UnrealNetwork.h"
 
 AFlySpawner::AFlySpawner()
@@ -28,7 +29,7 @@ void AFlySpawner::SpawnFly()
 	{
 		return;
 	}
-	
+
 	if (CurrentSpawnCount >= MaxSpawnCount)
 	{
 		GetWorld()->GetTimerManager().ClearTimer(SpawnTimerHandle);
@@ -44,15 +45,15 @@ void AFlySpawner::SpawnFly()
 void AFlySpawner::ServerSpawnFly_Implementation()
 {
 	FActorSpawnParameters SpawnParams;
-	SpawnParams.Owner = this;
-	SpawnParams.Instigator = GetInstigator();
 
 	FVector SpawnLocation = GetActorLocation();
 	FRotator SpawnRotation = GetActorRotation();
 
-	AIUFlyCharacter* SpawnedFly = GetWorld()->SpawnActor<AIUFlyCharacter>(FlyClass, SpawnLocation, SpawnRotation, SpawnParams);
-	if (SpawnedFly)
-	{
-		CurrentSpawnCount++;
-	}
+	AIUFlyCharacter* SpawnedFly = GetWorld()->SpawnActor<AIUFlyCharacter>(
+		FlyClass, SpawnLocation, SpawnRotation, SpawnParams);
+	AIUFlyController* SpawnedFlyController = GetWorld()->SpawnActor<AIUFlyController>(
+		FlyControllerClass, SpawnLocation, SpawnRotation, SpawnParams);
+	SpawnedFlyController->Possess(SpawnedFly);
+	
+	CurrentSpawnCount++;
 }

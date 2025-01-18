@@ -4,6 +4,7 @@
 #include "GameFramework/Actor.h"
 #include "FlySpawner.generated.h"
 
+class AIUFlyController;
 class AIUFlyCharacter;
 
 UCLASS()
@@ -17,6 +18,9 @@ public:
 
 	UPROPERTY(EditAnywhere, Category = "Spawning")
 	TSubclassOf<AIUFlyCharacter> FlyClass;
+
+	UPROPERTY(EditAnywhere, Category = "Spawning")
+	TSubclassOf<AIUFlyController> FlyControllerClass;
 
 	UPROPERTY(EditAnywhere, Category = "Spawning")
 	float SpawnInterval;
