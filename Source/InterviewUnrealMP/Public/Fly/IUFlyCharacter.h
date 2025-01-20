@@ -34,6 +34,9 @@ public:
 	UPROPERTY(Replicated, BlueprintReadOnly)
 	float Health = 100.0f;
 
+	UPROPERTY(BlueprintReadWrite)
+	AActor* FlyToDestination = nullptr;
+
 	UFUNCTION(BlueprintImplementableEvent)
 	void OnDamage(bool isDead);
 	
